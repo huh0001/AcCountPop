@@ -9,41 +9,41 @@ utils::globalVariables(c(
 #' Run the AcCountElk population dynamics model
 #'
 #' @description
-#' AcCountElk uses a straightforward accounting approach to support deer population management and harvest-related decisions. The model (spreadsheet model also available) is designed to be transparent, flexible, and accessible, with underlying assumptions, parameters, and processes that are readily understandable to wildlife managers. By integrating routinely available population and harvest data, AcCountElk provides a practical tool for evaluating harvest-management scenarios and projecting population trend so informed harvest regulations can be made.
+#' AcCountElk uses a straightforward accounting approach to support elk (Cervus canadensis) population management and harvest-related decisions. The model is designed to be transparent, flexible, and accessible, with underlying assumptions, parameters, and processes that are readily understandable to wildlife managers. By integrating routinely available population and harvest data, AcCountElk provides a practical tool for evaluating harvest-management scenarios and projecting population trend so informed harvest regulations can be made.
 #'
 #' @details
-#'The model outputs describe the population composition at three separate snapshots in time (postharvest, mid-year, and preharvest) as well as the annual harvest projections of each sex-age class. Further descriptions of population snapshots are as follows: Postharvest: Snapshot after harvest season; Mid-Year: Snapshot during fawning season; Preharvest: Snapshot before harvest season; Harvest Projection: Projected yields for each sex-age class
+#'The model outputs describe the population composition at three separate snapshots in time (postharvest, mid-year, and preharvest) as well as the annual harvest projections of each sex-age class. Further descriptions of population snapshots are as follows: Postharvest: Snapshot after harvest season; Mid-Year: Snapshot during calving season; Preharvest: Snapshot before harvest season; Harvest Projection: Projected yields for each sex-age class
 #'
 #'@param preharvest_pop Preharvest population: Population snapshot immediately prior to harvest season.
 #'
 #'@param cow_ratio Sex ratio: The female to male ratio is calculated as number of does per 100 bulls.
 #'
-#'@param adult_prop Age Class Distribution - Mature Adult: Proportion of Mature Adult deer (0-1) ages ≥ 37 months
-#'@param y1_prop Age Class Distribution - Young Adult: Proportion of Young Adult deer (0-1) ages 25- 36 months
-#'@param yearling_prop Age Class Distribution - Yearling: Proportion of Yearling deer (0-1) ages 13- 24 months
-#'@param fawn_prop Age Class Distribution - Fawn: Proportion of Fawn deer (0-1) ages ≤ 12 months
+#'@param adult_prop Age Class Distribution - Mature Adult: Proportion of Mature Adult elk (0-1) ages ≥ 37 months
+#'@param y1_prop Age Class Distribution - Young Adult: Proportion of Young Adult elk (0-1) ages 25- 36 months
+#'@param yearling_prop Age Class Distribution - Yearling: Proportion of Yearling elk (0-1) ages 13- 24 months
+#'@param calf_prop Age Class Distribution - Calf: Proportion of calf elk (0-1) ages ≤ 12 months
 #'
-#'@param adult_claving_rate Adult Fawning Rate: The number of fawns an adult female deer has per year (i.e. twins; expressed as a decimal)
-#'@param yearling_claving_rate Yearling Fawning Rate: The number of fawns a yearling female deer has per year (i.e. twins; expressed as a decimal)
+#'@param adult_claving_rate Adult Calving Rate: The number of calves an adult cow elk has per year (i.e. twins; expressed as a decimal)
+#'@param yearling_claving_rate Yearling Calving Rate: The number of calves a yearling cow elk has per year (i.e. twins; expressed as a decimal)
 #'
-#'@param antlered_harvest Antlered Harvest: The number of harvested deer legally classes as antlered
-#'@param antlerless_harvest Antlerless Harvest: The number of harvested deer legally classes as antlerless
+#'@param antlered_harvest Antlered Harvest: The number of harvested elk legally classes as antlered
+#'@param antlerless_harvest Antlerless Harvest: The number of harvested elk legally classes as antlerless
 #'
 #'@param prop_ymale_in_antlered_harvest Proportion yearling male in antlered harvest: The proportion of yearling (13- 24 months) males present in the antlered harvest count (expressed as a decimal)
 #'@param prop_yfemale_in_antlerless_harvest Proportion yearling female in antlerless harvest: The proportion of yearling (13- 24 months) females present in the antlerless harvest count (Expressed as a decimal)
-#'@param prop_fawn_in_antlerless_harvest Proportion of fawns in antlerless harvest: The proportion of fawns (≤ 12 months) females present in the antlerless harvest count (Expressed as a decimal)
+#'@param prop_calf_in_antlerless_harvest Proportion of calves in antlerless harvest: The proportion of calves (≤ 12 months) females present in the antlerless harvest count (Expressed as a decimal)
 #'
-#'@param calving_month Birth month: Month that fawns are born in (i.e. June = 6, July = 7)
-#'@param season_open Hunting Season Open: he monthT that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)
+#'@param calving_month Birth month: Month that calves are born in (i.e. June = 6, July = 7)
+#'@param season_open Hunting Season Open: The month that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)
 #'@param season_duration  Length of Hunting Season: The duration of hunting season from open to close (October:December = 3)
 #'
-#'@param adult_male_nhm Adult Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult male deer (Mature and Young adult classes)
-#'@param adult_female_nhm Adult Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult female deer (Mature and Young adult classes)
-#'@param yearling_male_nhm Yearling Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling male deer
-#'@param yearling_female_nhm Yearling Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling female deer
-#'@param fawn_male_nhm Fawn male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for fawn male deer
-#'@param fawn_female_nhm Fawn Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for fawn female deer
-#'@param six_month_fawn_nhm Six-Month Fawn Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six month fawn deer (both sexes)
+#'@param adult_male_nhm Adult Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult bull male elk (Mature and Young adult classes)
+#'@param adult_female_nhm Adult Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult female elk (Mature and Young adult classes)
+#'@param yearling_male_nhm Yearling Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling male elk
+#'@param yearling_female_nhm Yearling Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling female elk
+#'@param calf_male_nhm Calf male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for calf male elk
+#'@param calf_female_nhm Calf Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for calf female elf
+#'@param six_month_calf_nhm Six-Month Calf Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six month calves (both sexes)
 #'
 #'@param  hc_adult_male Mature Adult Male Harvest Change: Implement a harvest charge to the mature adult male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
 #'@param  hc_adult_female Mature Adult female Harvest Change: Implement a harvest charge to the mature adult female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
@@ -51,8 +51,8 @@ utils::globalVariables(c(
 #'@param  hc_y1_female Young Adult Female Harvest Change: Implement a harvest charge to the young adult female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
 #'@param  hc_yearling_male Yearling Male Harvest Change: Implement a harvest charge to the yearling male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
 #'@param  hc_yearling_female Yearling Female Harvest Change: Implement a harvest charge to the yearling female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
-#'@param  hc_fawn_male Fawn Male Harvest Change: Implement a harvest charge to the fawn male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
-#'@param  hc_fawn_female Fawn Female Harvest Change: Implement a harvest charge to the fawn female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
+#'@param  hc_calf_male Calf Male Harvest Change: Implement a harvest charge to the calf male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
+#'@param  hc_calf_female Calf Female Harvest Change: Implement a harvest charge to the calf female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
 #'
 #'@param adm_adult_male Mature Adult Male Additional Mortality: Implement additional mortality to the mature adult male population. Mortality is applied to the preharvest population snapshot calculations.
 #'@param adm_adult_female Mature Adult Female Additional Mortality: Implement additional mortality to the mature adult female population. Mortality is applied to the preharvest population snapshot calculations.
@@ -60,8 +60,8 @@ utils::globalVariables(c(
 #'@param adm_y1_female Young Adult Female Additional Mortality: Implement additional mortality to the young adult female population. Mortality is applied to the preharvest population snapshot calculations.
 #'@param adm_yearling_male Yearling Male Additional Mortality: Implement additional mortality to the yearling male population. Mortality is applied to the preharvest population snapshot calculations.
 #'@param adm_yearling_female Yearling Female Additional Mortality: Implement additional mortality to the yearling female population. Mortality is applied to the preharvest population snapshot calculations.
-#'@param adm_fawn_male Fawn Male Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.
-#'@param adm_fawn_female Fawn Female Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.
+#'@param adm_calf_male Calf Male Additional Mortality: Implement additional mortality to the calf male population. Mortality is applied to the preharvest population snapshot calculations.
+#'@param adm_calf_female Calf Female Additional Mortality: Implement additional mortality to the calf female population. Mortality is applied to the preharvest population snapshot calculations.
 #'
 #'@param hc_specify Specify Harvest Change: Input model years that harvest changes will be applied to.
 #'@param adm_specify Specify Additional Mortality: Input model years that additional mortality will be applied to.
@@ -69,7 +69,7 @@ utils::globalVariables(c(
 #'@param project_years Projected Years: The ammount of years the model will project population forecasts
 #'
 #'@returns
-#'A data frame forecasting deer population dictated by the number of project_years and input parameters. If harvest change (hc_) or additional mortality (adm_) arguments are used the model output will reflect this input.
+#'A data frame forecasting elk population dictated by the number of project_years and input parameters. If harvest change (hc_) or additional mortality (adm_) arguments are used the model output will reflect this input.
 #'
 #'
 #'@examples
@@ -79,14 +79,14 @@ utils::globalVariables(c(
 #'adult_prop = 0.51,
 #'y1_prop = 0.04,
 #'yearling_prop = 0.2,
-#'fawn_prop = 0.25,
+#'calf_prop = 0.25,
 #'adult_claving_rate = 1.6,
 #'yearling_claving_rate = 0.2,
 #'antlered_harvest = 2305,
 #'antlerless_harvest = 2174,
 #'prop_ymale_in_antlered_harvest = 0.11,
 #'prop_yfemale_in_antlerless_harvest = 0.18,
-#'prop_fawn_in_antlerless_harvest = 0.12,
+#'prop_calf_in_antlerless_harvest = 0.12,
 #'calving_month = 6,
 #'season_open = 10,
 #'season_duration = 4,
@@ -94,9 +94,9 @@ utils::globalVariables(c(
 #'adult_female_nhm = 0.26,
 #'yearling_male_nhm = 0.255,
 #'yearling_female_nhm = 0.18,
-#'fawn_male_nhm = 0.46,
-#'fawn_female_nhm = 0.4523,
-#'six_month_fawn_nhm = 0.45)
+#'calf_male_nhm = 0.46,
+#'calf_female_nhm = 0.4523,
+#'six_month_calf_nhm = 0.45)
 #'
 #'#Harvest Scenario:
 #'AcCountElk(preharvest_pop = 40000,
@@ -104,14 +104,14 @@ utils::globalVariables(c(
 #'adult_prop = 0.51,
 #'y1_prop = 0.04,
 #'yearling_prop = 0.2,
-#'fawn_prop = 0.25,
+#'calf_prop = 0.25,
 #'adult_claving_rate = 1.6,
 #'yearling_claving_rate = 0.2,
 #'antlered_harvest = 2305,
 #'antlerless_harvest = 2174,
 #'prop_ymale_in_antlered_harvest = 0.11,
 #'prop_yfemale_in_antlerless_harvest = 0.18,
-#'prop_fawn_in_antlerless_harvest = 0.12,
+#'prop_calf_in_antlerless_harvest = 0.12,
 #'calving_month = 6,
 #'season_open = 10,
 #'season_duration = 4,
@@ -119,9 +119,9 @@ utils::globalVariables(c(
 #'adult_female_nhm = 0.26,
 #'yearling_male_nhm = 0.255,
 #'yearling_female_nhm = 0.18,
-#'fawn_male_nhm = 0.46,
-#'fawn_female_nhm = 0.4523,
-#'six_month_fawn_nhm = 0.45,
+#'calf_male_nhm = 0.46,
+#'calf_female_nhm = 0.4523,
+#'six_month_calf_nhm = 0.45,
 #'hc_adult_female = 1,
 #'hc_specify = c(4:9))
 #'
@@ -134,14 +134,14 @@ AcCountElk <- function(
     adult_prop,
     y1_prop,
     yearling_prop,
-    fawn_prop,
+    calf_prop,
     adult_claving_rate,
     yearling_claving_rate,
     antlered_harvest,
     antlerless_harvest,
     prop_ymale_in_antlered_harvest,
     prop_yfemale_in_antlerless_harvest,
-    prop_fawn_in_antlerless_harvest,
+    prop_calf_in_antlerless_harvest,
     calving_month,
     season_open,
     season_duration,
@@ -149,9 +149,9 @@ AcCountElk <- function(
     adult_female_nhm,
     yearling_male_nhm,
     yearling_female_nhm,
-    fawn_male_nhm,
-    fawn_female_nhm,
-    six_month_fawn_nhm,
+    calf_male_nhm,
+    calf_female_nhm,
+    six_month_calf_nhm,
 
     hc_adult_male = 0,
     hc_adult_female = 0,
@@ -159,8 +159,8 @@ AcCountElk <- function(
     hc_y1_female = 0,
     hc_yearling_male = 0,
     hc_yearling_female = 0,
-    hc_fawn_male = 0,
-    hc_fawn_female = 0,
+    hc_calf_male = 0,
+    hc_calf_female = 0,
 
     adm_adult_male = 0,
     adm_adult_female = 0,
@@ -168,8 +168,8 @@ AcCountElk <- function(
     adm_y1_female = 0,
     adm_yearling_male = 0,
     adm_yearling_female = 0,
-    adm_fawn_male = 0,
-    adm_fawn_female = 0,
+    adm_calf_male = 0,
+    adm_calf_female = 0,
 
     hc_specify = 0,
     adm_specify = 0,
@@ -185,8 +185,8 @@ AcCountElk <- function(
     hc_y1_female,
     hc_yearling_male,
     hc_yearling_female,
-    hc_fawn_male,
-    hc_fawn_female
+    hc_calf_male,
+    hc_calf_female
   )
 
   if (any(is.na(hc_validation)) ||
@@ -201,8 +201,8 @@ AcCountElk <- function(
     adm_y1_female,
     adm_yearling_male,
     adm_yearling_female,
-    adm_fawn_male,
-    adm_fawn_female
+    adm_calf_male,
+    adm_calf_female
   )
 
   # if (any(adm_validation < 0 | adm_validation > 1)) {
@@ -244,7 +244,7 @@ AcCountElk <- function(
     adult_prop,
     y1_prop,
     yearling_prop,
-    fawn_prop
+    calf_prop
   )
 
   if (any(is.na(prop_validation)) ||
@@ -262,17 +262,17 @@ AcCountElk <- function(
   N_preharvest_adult_0 <- preharvest_pop * adult_prop
   N_preharvest_y1_0 <- preharvest_pop * y1_prop
   N_preharvest_yearling_0 <- preharvest_pop * yearling_prop
-  N_preharvest_fawn_0 <- preharvest_pop * fawn_prop
+  N_preharvest_calf_0 <- preharvest_pop * calf_prop
 
-  year_0_population <- as.data.frame(rbind(N_preharvest_adult_0, N_preharvest_y1_0, N_preharvest_yearling_0, N_preharvest_fawn_0))
+  year_0_population <- as.data.frame(rbind(N_preharvest_adult_0, N_preharvest_y1_0, N_preharvest_yearling_0, N_preharvest_calf_0))
 
   year_0_population <- data.frame(
-    age_class = c("Adult", "Young", "Yearling", "Fawn"),
+    age_class = c("Adult", "Young", "Yearling", "Calf"),
     total_population = c(
       N_preharvest_adult_0,
       N_preharvest_y1_0,
       N_preharvest_yearling_0,
-      N_preharvest_fawn_0
+      N_preharvest_calf_0
     )
   )
 
@@ -284,15 +284,15 @@ AcCountElk <- function(
   ##### Non-harvest mortality df #####
 
   nhm_df <- data.frame(
-    age_class = c("adult_male_nhm", "adult_female_nhm", "yearling_male_nhm", "yearling_female_nhm", "fawn_male_nhm","fawn_female_nhm", "six_month_fawn_nhm"),
+    age_class = c("adult_male_nhm", "adult_female_nhm", "yearling_male_nhm", "yearling_female_nhm", "calf_male_nhm","calf_female_nhm", "six_month_calf_nhm"),
     finite_rate = c(
       adult_male_nhm,
       adult_female_nhm,
       yearling_male_nhm,
       yearling_female_nhm,
-      fawn_male_nhm,
-      fawn_female_nhm,
-      six_month_fawn_nhm
+      calf_male_nhm,
+      calf_female_nhm,
+      six_month_calf_nhm
     )
   )
 
@@ -305,19 +305,19 @@ AcCountElk <- function(
   harvest_fun <- function(
     antlerless_harvest,
     antlered_harvest,
-    prop_fawn_in_antlerless_harvest,
+    prop_calf_in_antlerless_harvest,
     prop_yfemale_in_antlerless_harvest,
     prop_ymale_in_antlered_harvest,
     y1_prop
   ) {
 
-    # Step 1: Fawn harvest
-    fawn_female_harvest <- round(
-      (antlerless_harvest * prop_fawn_in_antlerless_harvest) / 2
+    # Step 1: Calf harvest
+    calf_female_harvest <- round(
+      (antlerless_harvest * prop_calf_in_antlerless_harvest) / 2
     )
 
-    fawn_male_harvest <- round(
-      (antlerless_harvest * prop_fawn_in_antlerless_harvest) / 2
+    calf_male_harvest <- round(
+      (antlerless_harvest * prop_calf_in_antlerless_harvest) / 2
     )
 
     # Step 2: Yearling harvest
@@ -332,8 +332,8 @@ AcCountElk <- function(
     # Step 3: Year 1 harvest
     y1_female_harvest <- round(
       (antlerless_harvest -
-         (fawn_female_harvest +
-            fawn_male_harvest +
+         (calf_female_harvest +
+            calf_male_harvest +
             yearling_female_harvest)) * y1_prop
     )
 
@@ -344,8 +344,8 @@ AcCountElk <- function(
     # Step 4: Adult harvest
     adult_female_harvest <- round(
       antlerless_harvest -
-        (fawn_female_harvest +
-           fawn_male_harvest +
+        (calf_female_harvest +
+           calf_male_harvest +
            yearling_female_harvest +
            y1_female_harvest)
     )
@@ -364,8 +364,8 @@ AcCountElk <- function(
         "y1_female_harvest",
         "yearling_male_harvest",
         "yearling_female_harvest",
-        "fawn_male_harvest",
-        "fawn_female_harvest"
+        "calf_male_harvest",
+        "calf_female_harvest"
       ),
       N_harvest = c(
         adult_male_harvest,
@@ -374,8 +374,8 @@ AcCountElk <- function(
         y1_female_harvest,
         yearling_male_harvest,
         yearling_female_harvest,
-        fawn_male_harvest,
-        fawn_female_harvest
+        calf_male_harvest,
+        calf_female_harvest
       )
     )
 
@@ -385,7 +385,7 @@ AcCountElk <- function(
   harv_df <- harvest_fun(
     antlerless_harvest = antlerless_harvest,
     antlered_harvest = antlered_harvest,
-    prop_fawn_in_antlerless_harvest = prop_fawn_in_antlerless_harvest,
+    prop_calf_in_antlerless_harvest = prop_calf_in_antlerless_harvest,
     prop_yfemale_in_antlerless_harvest = prop_yfemale_in_antlerless_harvest,
     prop_ymale_in_antlered_harvest = prop_ymale_in_antlered_harvest,
     y1_prop = y1_prop
@@ -408,7 +408,7 @@ AcCountElk <- function(
     mutate(
       age_class = factor(
         age_class,
-        levels = c("Adult", "Young", "Yearling", "Fawn")
+        levels = c("Adult", "Young", "Yearling", "Calf")
       )
     ) %>%
     arrange(age_class, sex) %>%
@@ -420,8 +420,8 @@ AcCountElk <- function(
         age_class == "Young"    & sex == "female" ~ "y1_female_harvest",
         age_class == "Yearling" & sex == "male"   ~ "yearling_male_harvest",
         age_class == "Yearling" & sex == "female" ~ "yearling_female_harvest",
-        age_class == "Fawn"     & sex == "male"   ~ "fawn_male_harvest",
-        age_class == "Fawn"     & sex == "female" ~ "fawn_female_harvest",
+        age_class == "Calf"     & sex == "male"   ~ "calf_male_harvest",
+        age_class == "Calf"     & sex == "female" ~ "calf_female_harvest",
         TRUE ~ NA_character_
       )
     )
@@ -461,13 +461,13 @@ AcCountElk <- function(
   N_yearling_female_posth <- round((year_0_population[year_0_population$age_class == "Yearling", "female"] - ((year_0_population[year_0_population$age_class == "Yearling", "female"] - (year_0_population[year_0_population$age_class == "Yearling", "female"]*(1 - ((1- nhm_df[nhm_df$age_class == "yearling_female_nhm", "monthly_rate"])^(season_duration))))))*harv_df[harv_df$harvest_class == "yearling_female_harvest", "precent_harvest"]) - (year_0_population[year_0_population$age_class == "Yearling", "female"]*(1-((1- nhm_df[nhm_df$age_class == "yearling_female_nhm", "monthly_rate"])^(season_duration)))))
 
   # Step 7
-  N_fawn_male_posth <- round((year_0_population[year_0_population$age_class == "Fawn", "male"] - ((year_0_population[year_0_population$age_class == "Fawn", "male"] - (year_0_population[year_0_population$age_class == "Fawn", "male"]*(1 - ((1- nhm_df[nhm_df$age_class == "fawn_male_nhm", "monthly_rate"])^(season_duration))))))*harv_df[harv_df$harvest_class == "fawn_male_harvest", "precent_harvest"]) - (year_0_population[year_0_population$age_class == "Fawn", "male"]*(1-((1- nhm_df[nhm_df$age_class == "fawn_male_nhm", "monthly_rate"])^(season_duration)))))
+  N_calf_male_posth <- round((year_0_population[year_0_population$age_class == "Calf", "male"] - ((year_0_population[year_0_population$age_class == "Calf", "male"] - (year_0_population[year_0_population$age_class == "Calf", "male"]*(1 - ((1- nhm_df[nhm_df$age_class == "calf_male_nhm", "monthly_rate"])^(season_duration))))))*harv_df[harv_df$harvest_class == "calf_male_harvest", "precent_harvest"]) - (year_0_population[year_0_population$age_class == "Calf", "male"]*(1-((1- nhm_df[nhm_df$age_class == "calf_male_nhm", "monthly_rate"])^(season_duration)))))
 
   # Step 8
-  N_fawn_female_posth <-  round((year_0_population[year_0_population$age_class == "Fawn", "female"] - ((year_0_population[year_0_population$age_class == "Fawn", "female"] - (year_0_population[year_0_population$age_class == "Fawn", "female"]*(1 - ((1- nhm_df[nhm_df$age_class == "fawn_female_nhm", "monthly_rate"])^(season_duration))))))*harv_df[harv_df$harvest_class == "fawn_female_harvest", "precent_harvest"]) - (year_0_population[year_0_population$age_class == "Fawn", "female"]*(1-((1- nhm_df[nhm_df$age_class == "fawn_female_nhm", "monthly_rate"])^(season_duration)))))
+  N_calf_female_posth <-  round((year_0_population[year_0_population$age_class == "Calf", "female"] - ((year_0_population[year_0_population$age_class == "Calf", "female"] - (year_0_population[year_0_population$age_class == "Calf", "female"]*(1 - ((1- nhm_df[nhm_df$age_class == "calf_female_nhm", "monthly_rate"])^(season_duration))))))*harv_df[harv_df$harvest_class == "calf_female_harvest", "precent_harvest"]) - (year_0_population[year_0_population$age_class == "Calf", "female"]*(1-((1- nhm_df[nhm_df$age_class == "calf_female_nhm", "monthly_rate"])^(season_duration)))))
 
   # Step 9
-  N_postharvest <- N_adult_male_posth + N_adult_female_posth + N_y1_male_posth + N_y1_female_posth + N_yearling_male_posth + N_yearling_female_posth + N_fawn_male_posth + N_fawn_female_posth
+  N_postharvest <- N_adult_male_posth + N_adult_female_posth + N_y1_male_posth + N_y1_female_posth + N_yearling_male_posth + N_yearling_female_posth + N_calf_male_posth + N_calf_female_posth
 
 
 
@@ -486,16 +486,16 @@ AcCountElk <- function(
   N_y1_female_mid <- round(N_yearling_female_posth - (N_yearling_female_posth * (1 - ((1- nhm_df[nhm_df$age_class == "yearling_female_nhm", "monthly_rate"])^(12 - (season_open +(season_duration - 1)) + calving_month)))))
 
   # Step 5
-  N_yearling_male_mid <- round(N_fawn_male_posth - (N_fawn_male_posth * (1 - ((1- nhm_df[nhm_df$age_class == "fawn_male_nhm", "monthly_rate"])^(12 - (season_open +(season_duration - 1)) + calving_month)))))
+  N_yearling_male_mid <- round(N_calf_male_posth - (N_calf_male_posth * (1 - ((1- nhm_df[nhm_df$age_class == "calf_male_nhm", "monthly_rate"])^(12 - (season_open +(season_duration - 1)) + calving_month)))))
 
   # Step 6
-  N_yearling_female_mid <- round(N_fawn_female_posth - (N_fawn_female_posth * (1 - ((1- nhm_df[nhm_df$age_class == "fawn_female_nhm", "monthly_rate"])^(12 - (season_open +(season_duration - 1)) + calving_month)))))
+  N_yearling_female_mid <- round(N_calf_female_posth - (N_calf_female_posth * (1 - ((1- nhm_df[nhm_df$age_class == "calf_female_nhm", "monthly_rate"])^(12 - (season_open +(season_duration - 1)) + calving_month)))))
 
   # Step 7
-  birth_male_fawn <- round(((N_adult_female_mid*adult_claving_rate) + (N_y1_female_mid*adult_claving_rate) + (N_yearling_female_mid*yearling_claving_rate))/2)
+  birth_male_calf <- round(((N_adult_female_mid*adult_claving_rate) + (N_y1_female_mid*adult_claving_rate) + (N_yearling_female_mid*yearling_claving_rate))/2)
 
   # Step 8
-  birth_female_fawn <- round(((N_adult_female_mid*adult_claving_rate) + (N_y1_female_mid*adult_claving_rate) + (N_yearling_female_mid*yearling_claving_rate))/2)
+  birth_female_calf <- round(((N_adult_female_mid*adult_claving_rate) + (N_y1_female_mid*adult_claving_rate) + (N_yearling_female_mid*yearling_claving_rate))/2)
 
   # Step 9
   N_midyear <- N_adult_male_mid +
@@ -504,8 +504,8 @@ AcCountElk <- function(
     N_y1_female_mid +
     N_yearling_male_mid +
     N_yearling_female_mid +
-    birth_male_fawn +
-    birth_female_fawn
+    birth_male_calf +
+    birth_female_calf
 
 
   ### Preharvest ###
@@ -529,10 +529,10 @@ AcCountElk <- function(
   N_yearling_female_preh <- round(N_yearling_female_mid - (N_yearling_female_mid* (1-((1-nhm_df[nhm_df$age_class == "yearling_female_nhm", "monthly_rate"])^((season_open-1)- calving_month)))))
 
   # Step 7
-  N_fawn_male_preh <- round(birth_male_fawn - (birth_male_fawn* (1-((1-nhm_df[nhm_df$age_class == "six_month_fawn_nhm", "monthly_rate"])^((season_open-1)- calving_month)))))
+  N_calf_male_preh <- round(birth_male_calf - (birth_male_calf* (1-((1-nhm_df[nhm_df$age_class == "six_month_calf_nhm", "monthly_rate"])^((season_open-1)- calving_month)))))
 
   # Step 8
-  N_fawn_female_preh <- round(birth_female_fawn - (birth_female_fawn* (1-((1-nhm_df[nhm_df$age_class == "six_month_fawn_nhm", "monthly_rate"])^((season_open-1)- calving_month)))))
+  N_calf_female_preh <- round(birth_female_calf - (birth_female_calf* (1-((1-nhm_df[nhm_df$age_class == "six_month_calf_nhm", "monthly_rate"])^((season_open-1)- calving_month)))))
 
   # Step 9
   N_preharvest <-  N_adult_male_preh +
@@ -541,8 +541,8 @@ AcCountElk <- function(
     N_y1_female_preh +
     N_yearling_male_preh +
     N_yearling_female_preh +
-    N_fawn_male_preh +
-    N_fawn_female_preh
+    N_calf_male_preh +
+    N_calf_female_preh
 
   ### Modeled Harvest ###
 
@@ -565,10 +565,10 @@ AcCountElk <- function(
   N_yearling_female_mharvest <- round(N_yearling_female_preh*harv_df[harv_df$harvest_class == "yearling_female_harvest", "precent_harvest"])
 
   # Step 7
-  N_fawn_male_mharvest <- round(N_fawn_male_preh*harv_df[harv_df$harvest_class == "fawn_male_harvest", "precent_harvest"])
+  N_calf_male_mharvest <- round(N_calf_male_preh*harv_df[harv_df$harvest_class == "calf_male_harvest", "precent_harvest"])
 
   # Step 8
-  N_fawn_female_mharvest <- round(N_fawn_female_preh*harv_df[harv_df$harvest_class == "fawn_female_harvest", "precent_harvest"])
+  N_calf_female_mharvest <- round(N_calf_female_preh*harv_df[harv_df$harvest_class == "calf_female_harvest", "precent_harvest"])
 
   # Step 9
   N_mharvest <-  N_adult_male_mharvest +
@@ -577,8 +577,8 @@ AcCountElk <- function(
     N_y1_female_mharvest +
     N_yearling_male_mharvest +
     N_yearling_female_mharvest +
-    N_fawn_male_mharvest +
-    N_fawn_female_mharvest
+    N_calf_male_mharvest +
+    N_calf_female_mharvest
 
   # Combine all results into one data frame
   previous_year <- data.frame(
@@ -588,8 +588,8 @@ AcCountElk <- function(
     N_y1_female_posth,
     N_yearling_male_posth,
     N_yearling_female_posth,
-    N_fawn_male_posth,
-    N_fawn_female_posth,
+    N_calf_male_posth,
+    N_calf_female_posth,
     N_postharvest,
     N_adult_male_mid,
     N_adult_female_mid,
@@ -597,8 +597,8 @@ AcCountElk <- function(
     N_y1_female_mid,
     N_yearling_male_mid,
     N_yearling_female_mid,
-    birth_male_fawn,
-    birth_female_fawn,
+    birth_male_calf,
+    birth_female_calf,
     N_midyear,
     N_adult_male_preh,
     N_adult_female_preh,
@@ -606,8 +606,8 @@ AcCountElk <- function(
     N_y1_female_preh,
     N_yearling_male_preh,
     N_yearling_female_preh,
-    N_fawn_male_preh,
-    N_fawn_female_preh,
+    N_calf_male_preh,
+    N_calf_female_preh,
     N_preharvest,
     N_adult_male_mharvest,
     N_adult_female_mharvest,
@@ -615,8 +615,8 @@ AcCountElk <- function(
     N_y1_female_mharvest,
     N_yearling_male_mharvest,
     N_yearling_female_mharvest,
-    N_fawn_male_mharvest,
-    N_fawn_female_mharvest,
+    N_calf_male_mharvest,
+    N_calf_female_mharvest,
     N_mharvest
   )
 
@@ -634,16 +634,16 @@ AcCountElk <- function(
     hc_y1_female,
     hc_yearling_male,
     hc_yearling_female,
-    hc_fawn_male,
-    hc_fawn_female,
+    hc_calf_male,
+    hc_calf_female,
     adm_adult_male,
     adm_adult_female,
     adm_y1_male,
     adm_y1_female,
     adm_yearling_male,
     adm_yearling_female,
-    adm_fawn_male,
-    adm_fawn_female
+    adm_calf_male,
+    adm_calf_female
   ) {
 
     ### Postharvest ###
@@ -780,46 +780,46 @@ AcCountElk <- function(
         )
     )
 
-    N_fawn_male_posth <- round(
-      previous_year$N_fawn_male_preh -
+    N_calf_male_posth <- round(
+      previous_year$N_calf_male_preh -
         (
-          previous_year$N_fawn_male_preh -
+          previous_year$N_calf_male_preh -
             (
-              previous_year$N_fawn_male_preh *
-                (1 - ((1 - nhm_df[nhm_df$age_class == "fawn_male_nhm",
+              previous_year$N_calf_male_preh *
+                (1 - ((1 - nhm_df[nhm_df$age_class == "calf_male_nhm",
                                   "monthly_rate"])^season_duration))
             )
         ) *
         (
-          harv_df[harv_df$harvest_class == "fawn_male_harvest",
+          harv_df[harv_df$harvest_class == "calf_male_harvest",
                   "precent_harvest"] *
-            (1 + hc_fawn_male)
+            (1 + hc_calf_male)
         ) -
         (
-          previous_year$N_fawn_male_preh *
-            (1 - ((1 - nhm_df[nhm_df$age_class == "fawn_male_nhm",
+          previous_year$N_calf_male_preh *
+            (1 - ((1 - nhm_df[nhm_df$age_class == "calf_male_nhm",
                               "monthly_rate"])^season_duration))
         )
     )
 
-    N_fawn_female_posth <- round(
-      previous_year$N_fawn_female_preh -
+    N_calf_female_posth <- round(
+      previous_year$N_calf_female_preh -
         (
-          previous_year$N_fawn_female_preh -
+          previous_year$N_calf_female_preh -
             (
-              previous_year$N_fawn_female_preh *
-                (1 - ((1 - nhm_df[nhm_df$age_class == "fawn_female_nhm",
+              previous_year$N_calf_female_preh *
+                (1 - ((1 - nhm_df[nhm_df$age_class == "calf_female_nhm",
                                   "monthly_rate"])^season_duration))
             )
         ) *
         (
-          harv_df[harv_df$harvest_class == "fawn_female_harvest",
+          harv_df[harv_df$harvest_class == "calf_female_harvest",
                   "precent_harvest"] *
-            (1 + hc_fawn_female)
+            (1 + hc_calf_female)
         ) -
         (
-          previous_year$N_fawn_female_preh *
-            (1 - ((1 - nhm_df[nhm_df$age_class == "fawn_female_nhm",
+          previous_year$N_calf_female_preh *
+            (1 - ((1 - nhm_df[nhm_df$age_class == "calf_female_nhm",
                               "monthly_rate"])^season_duration))
         )
     )
@@ -831,8 +831,8 @@ AcCountElk <- function(
       N_y1_female_posth +
       N_yearling_male_posth +
       N_yearling_female_posth +
-      N_fawn_male_posth +
-      N_fawn_female_posth
+      N_calf_male_posth +
+      N_calf_female_posth
 
 
     ### MidYear ###
@@ -874,24 +874,24 @@ AcCountElk <- function(
     )
 
     N_yearling_male_mid <- round(
-      N_fawn_male_posth -
-        (N_fawn_male_posth *
-           (1 - ((1 - nhm_df[nhm_df$age_class == "fawn_male_nhm",
+      N_calf_male_posth -
+        (N_calf_male_posth *
+           (1 - ((1 - nhm_df[nhm_df$age_class == "calf_male_nhm",
                              "monthly_rate"])^(
                                12 - (season_open + (season_duration - 1)) +
                                  calving_month))))
     )
 
     N_yearling_female_mid <- round(
-      N_fawn_female_posth -
-        (N_fawn_female_posth *
-           (1 - ((1 - nhm_df[nhm_df$age_class == "fawn_female_nhm",
+      N_calf_female_posth -
+        (N_calf_female_posth *
+           (1 - ((1 - nhm_df[nhm_df$age_class == "calf_female_nhm",
                              "monthly_rate"])^(
                                12 - (season_open + (season_duration - 1)) +
                                  calving_month))))
     )
 
-    birth_male_fawn <- round(
+    birth_male_calf <- round(
       (
         (N_adult_female_mid * adult_claving_rate) +
           (N_y1_female_mid * adult_claving_rate) +
@@ -899,7 +899,7 @@ AcCountElk <- function(
       ) / 2
     )
 
-    birth_female_fawn <- round(
+    birth_female_calf <- round(
       (
         (N_adult_female_mid * adult_claving_rate) +
           (N_y1_female_mid * adult_claving_rate) +
@@ -914,8 +914,8 @@ AcCountElk <- function(
       N_y1_female_mid +
       N_yearling_male_mid +
       N_yearling_female_mid +
-      birth_male_fawn +
-      birth_female_fawn
+      birth_male_calf +
+      birth_female_calf
 
 
     ### Preharvest ###
@@ -956,17 +956,17 @@ AcCountElk <- function(
          (1 - ((1 - nhm_df[nhm_df$age_class == "yearling_female_nhm",
                            "monthly_rate"])^((season_open - 1) - calving_month)))) - adm_yearling_female)
 
-    N_fawn_male_preh <- round(
-      (birth_male_fawn -
-         birth_male_fawn *
-         (1 - ((1 - nhm_df[nhm_df$age_class == "six_month_fawn_nhm",
-                           "monthly_rate"])^((season_open - 1) - calving_month)))) -adm_fawn_male)
+    N_calf_male_preh <- round(
+      (birth_male_calf -
+         birth_male_calf *
+         (1 - ((1 - nhm_df[nhm_df$age_class == "six_month_calf_nhm",
+                           "monthly_rate"])^((season_open - 1) - calving_month)))) -adm_calf_male)
 
-    N_fawn_female_preh <- round(
-      (birth_female_fawn -
-         birth_female_fawn *
-         (1 - ((1 - nhm_df[nhm_df$age_class == "six_month_fawn_nhm",
-                           "monthly_rate"])^((season_open - 1) - calving_month)))) - adm_fawn_female)
+    N_calf_female_preh <- round(
+      (birth_female_calf -
+         birth_female_calf *
+         (1 - ((1 - nhm_df[nhm_df$age_class == "six_month_calf_nhm",
+                           "monthly_rate"])^((season_open - 1) - calving_month)))) - adm_calf_female)
 
     N_preharvest <-
       N_adult_male_preh +
@@ -975,8 +975,8 @@ AcCountElk <- function(
       N_y1_female_preh +
       N_yearling_male_preh +
       N_yearling_female_preh +
-      N_fawn_male_preh +
-      N_fawn_female_preh
+      N_calf_male_preh +
+      N_calf_female_preh
 
 
     ### Harvest ###
@@ -1035,21 +1035,21 @@ AcCountElk <- function(
         )
     )
 
-    N_fawn_male_mharvest <- round(
-      N_fawn_male_preh *
+    N_calf_male_mharvest <- round(
+      N_calf_male_preh *
         (
-          harv_df[harv_df$harvest_class == "fawn_male_harvest",
+          harv_df[harv_df$harvest_class == "calf_male_harvest",
                   "precent_harvest"] *
-            (1 + hc_fawn_male)
+            (1 + hc_calf_male)
         )
     )
 
-    N_fawn_female_mharvest <- round(
-      N_fawn_female_preh *
+    N_calf_female_mharvest <- round(
+      N_calf_female_preh *
         (
-          harv_df[harv_df$harvest_class == "fawn_female_harvest",
+          harv_df[harv_df$harvest_class == "calf_female_harvest",
                   "precent_harvest"] *
-            (1 + hc_fawn_female)
+            (1 + hc_calf_female)
         )
     )
 
@@ -1060,8 +1060,8 @@ AcCountElk <- function(
       N_y1_female_mharvest +
       N_yearling_male_mharvest +
       N_yearling_female_mharvest +
-      N_fawn_male_mharvest +
-      N_fawn_female_mharvest
+      N_calf_male_mharvest +
+      N_calf_female_mharvest
 
 
     ### Return one year ###
@@ -1073,8 +1073,8 @@ AcCountElk <- function(
       N_y1_female_posth = N_y1_female_posth,
       N_yearling_male_posth = N_yearling_male_posth,
       N_yearling_female_posth = N_yearling_female_posth,
-      N_fawn_male_posth = N_fawn_male_posth,
-      N_fawn_female_posth = N_fawn_female_posth,
+      N_calf_male_posth = N_calf_male_posth,
+      N_calf_female_posth = N_calf_female_posth,
       N_postharvest = N_postharvest,
       N_adult_male_mid = N_adult_male_mid,
       N_adult_female_mid = N_adult_female_mid,
@@ -1082,8 +1082,8 @@ AcCountElk <- function(
       N_y1_female_mid = N_y1_female_mid,
       N_yearling_male_mid = N_yearling_male_mid,
       N_yearling_female_mid = N_yearling_female_mid,
-      birth_male_fawn = birth_male_fawn,
-      birth_female_fawn = birth_female_fawn,
+      birth_male_calf = birth_male_calf,
+      birth_female_calf = birth_female_calf,
       N_midyear = N_midyear,
       N_adult_male_preh = N_adult_male_preh,
       N_adult_female_preh = N_adult_female_preh,
@@ -1091,8 +1091,8 @@ AcCountElk <- function(
       N_y1_female_preh = N_y1_female_preh,
       N_yearling_male_preh = N_yearling_male_preh,
       N_yearling_female_preh = N_yearling_female_preh,
-      N_fawn_male_preh = N_fawn_male_preh,
-      N_fawn_female_preh = N_fawn_female_preh,
+      N_calf_male_preh = N_calf_male_preh,
+      N_calf_female_preh = N_calf_female_preh,
       N_preharvest = N_preharvest,
       N_adult_male_mharvest = N_adult_male_mharvest,
       N_adult_female_mharvest = N_adult_female_mharvest,
@@ -1100,8 +1100,8 @@ AcCountElk <- function(
       N_y1_female_mharvest = N_y1_female_mharvest,
       N_yearling_male_mharvest = N_yearling_male_mharvest,
       N_yearling_female_mharvest = N_yearling_female_mharvest,
-      N_fawn_male_mharvest = N_fawn_male_mharvest,
-      N_fawn_female_mharvest = N_fawn_female_mharvest,
+      N_calf_male_mharvest = N_calf_male_mharvest,
+      N_calf_female_mharvest = N_calf_female_mharvest,
       N_mharvest = N_mharvest
     )
   }
@@ -1132,8 +1132,8 @@ AcCountElk <- function(
       hc_y1_female2       <- hc_y1_female
       hc_yearling_male2   <- hc_yearling_male
       hc_yearling_female2 <- hc_yearling_female
-      hc_fawn_male2       <- hc_fawn_male
-      hc_fawn_female2     <- hc_fawn_female
+      hc_calf_male2       <- hc_calf_male
+      hc_calf_female2     <- hc_calf_female
 
     } else {
 
@@ -1143,8 +1143,8 @@ AcCountElk <- function(
       hc_y1_female2       <- 0
       hc_yearling_male2   <- 0
       hc_yearling_female2 <- 0
-      hc_fawn_male2       <- 0
-      hc_fawn_female2     <- 0
+      hc_calf_male2       <- 0
+      hc_calf_female2     <- 0
     }
 
     # Additional mortality change
@@ -1158,8 +1158,8 @@ AcCountElk <- function(
       adm_y1_female2       <- adm_y1_female
       adm_yearling_male2   <- adm_yearling_male
       adm_yearling_female2 <- adm_yearling_female
-      adm_fawn_male2       <- adm_fawn_male
-      adm_fawn_female2     <- adm_fawn_female
+      adm_calf_male2       <- adm_calf_male
+      adm_calf_female2     <- adm_calf_female
 
     } else {
 
@@ -1169,8 +1169,8 @@ AcCountElk <- function(
       adm_y1_female2       <- 0
       adm_yearling_male2   <- 0
       adm_yearling_female2 <- 0
-      adm_fawn_male2       <- 0
-      adm_fawn_female2     <- 0
+      adm_calf_male2       <- 0
+      adm_calf_female2     <- 0
     }
 
     # Running next year
@@ -1190,8 +1190,8 @@ AcCountElk <- function(
       hc_y1_female = hc_y1_female2,
       hc_yearling_male = hc_yearling_male2,
       hc_yearling_female = hc_yearling_female2,
-      hc_fawn_male = hc_fawn_male2,
-      hc_fawn_female = hc_fawn_female2,
+      hc_calf_male = hc_calf_male2,
+      hc_calf_female = hc_calf_female2,
 
       adm_adult_male = adm_adult_male2,
       adm_adult_female = adm_adult_female2,
@@ -1199,8 +1199,8 @@ AcCountElk <- function(
       adm_y1_female = adm_y1_female2,
       adm_yearling_male = adm_yearling_male2,
       adm_yearling_female = adm_yearling_female2,
-      adm_fawn_male = adm_fawn_male2,
-      adm_fawn_female = adm_fawn_female2
+      adm_calf_male = adm_calf_male2,
+      adm_calf_female = adm_calf_female2
     )
   }
 
@@ -1223,8 +1223,8 @@ AcCountElk <- function(
     hc_y1_female = hc_y1_female2,
     hc_yearling_male = hc_yearling_male2,
     hc_yearling_female = hc_yearling_female2,
-    hc_fawn_male = hc_fawn_male2,
-    hc_fawn_female = hc_fawn_female2,
+    hc_calf_male = hc_calf_male2,
+    hc_calf_female = hc_calf_female2,
 
     adm_adult_male = adm_adult_male2,
     adm_adult_female = adm_adult_female2,
@@ -1232,8 +1232,8 @@ AcCountElk <- function(
     adm_y1_female = adm_y1_female2,
     adm_yearling_male = adm_yearling_male2,
     adm_yearling_female = adm_yearling_female2,
-    adm_fawn_male = adm_fawn_male2,
-    adm_fawn_female = adm_fawn_female2
+    adm_calf_male = adm_calf_male2,
+    adm_calf_female = adm_calf_female2
   )
 
 

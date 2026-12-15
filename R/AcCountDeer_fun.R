@@ -34,7 +34,7 @@ utils::globalVariables(c(
 #'@param prop_fawn_in_antlerless_harvest Proportion of fawns in antlerless harvest: The proportion of fawns (≤ 12 months) females present in the antlerless harvest count (Expressed as a decimal)
 #'
 #'@param birth_month Birth month: Month that fawns are born in (i.e. June = 6, July = 7)
-#'@param season_open Hunting Season Open: he monthT that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)
+#'@param season_open Hunting Season Open: The month that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)
 #'@param season_duration  Length of Hunting Season: The duration of hunting season from open to close (October:December = 3)
 #'
 #'@param adult_male_nhm Adult Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult male deer (Mature and Young adult classes)
@@ -43,7 +43,7 @@ utils::globalVariables(c(
 #'@param yearling_female_nhm Yearling Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling female deer
 #'@param fawn_male_nhm Fawn male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for fawn male deer
 #'@param fawn_female_nhm Fawn Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for fawn female deer
-#'@param six_month_fawn_nhm Six-Month Fawn Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six month fawn deer (both sexes)
+#'@param six_month_fawn_nhm Six-Month Fawn Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six-month fawn deer (both sexes)
 #'
 #'@param  hc_adult_male Mature Adult Male Harvest Change: Implement a harvest charge to the mature adult male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
 #'@param  hc_adult_female Mature Adult female Harvest Change: Implement a harvest charge to the mature adult female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.
@@ -61,7 +61,7 @@ utils::globalVariables(c(
 #'@param adm_yearling_male Yearling Male Additional Mortality: Implement additional mortality to the yearling male population. Mortality is applied to the preharvest population snapshot calculations.
 #'@param adm_yearling_female Yearling Female Additional Mortality: Implement additional mortality to the yearling female population. Mortality is applied to the preharvest population snapshot calculations.
 #'@param adm_fawn_male Fawn Male Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.
-#'@param adm_fawn_female Fawn Female Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.
+#'@param adm_fawn_female Fawn Female Additional Mortality: Implement additional mortality to the fawn female population. Mortality is applied to the preharvest population snapshot calculations.
 #'
 #'@param hc_specify Specify Harvest Change: Input model years that harvest changes will be applied to.
 #'@param adm_specify Specify Additional Mortality: Input model years that additional mortality will be applied to.

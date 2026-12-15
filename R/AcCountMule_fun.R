@@ -9,7 +9,7 @@ utils::globalVariables(c(
 #' Run the AcCountMule population dynamics model
 #'
 #' @description
-#' AcCountMule uses a straightforward accounting approach to support deer population management and harvest-related decisions. The model (spreadsheet model also available) is designed to be transparent, flexible, and accessible, with underlying assumptions, parameters, and processes that are readily understandable to wildlife managers. By integrating routinely available population and harvest data, AcCountMule provides a practical tool for evaluating harvest-management scenarios and projecting population trend so informed harvest regulations can be made.
+#' AcCountMule uses a straightforward accounting approach to support mule deer (Odocoileus hemionus) population management and harvest-related decisions. The model is designed to be transparent, flexible, and accessible, with underlying assumptions, parameters, and processes that are readily understandable to wildlife managers. By integrating routinely available population and harvest data, AcCountMule provides a practical tool for evaluating harvest-management scenarios and projecting population trend so informed harvest regulations can be made.
 #'
 #' @details
 #'The model outputs describe the population composition at three separate snapshots in time (postharvest, mid-year, and preharvest) as well as the annual harvest projections of each sex-age class. Further descriptions of population snapshots are as follows: Postharvest: Snapshot after harvest season; Mid-Year: Snapshot during fawning season; Preharvest: Snapshot before harvest season; Harvest Projection: Projected yields for each sex-age class
@@ -61,12 +61,12 @@ utils::globalVariables(c(
 #'@param adm_yearling_male Yearling Male Additional Mortality: Implement additional mortality to the yearling male population. Mortality is applied to the preharvest population snapshot calculations.
 #'@param adm_yearling_female Yearling Female Additional Mortality: Implement additional mortality to the yearling female population. Mortality is applied to the preharvest population snapshot calculations.
 #'@param adm_fawn_male Fawn Male Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.
-#'@param adm_fawn_female Fawn Female Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.
+#'@param adm_fawn_female Fawn Female Additional Mortality: Implement additional mortality to the fawn female population. Mortality is applied to the preharvest population snapshot calculations.
 #'
 #'@param hc_specify Specify Harvest Change: Input model years that harvest changes will be applied to.
 #'@param adm_specify Specify Additional Mortality: Input model years that additional mortality will be applied to.
 #'
-#'@param project_years Projected Years: The ammount of years the model will project population forecasts
+#'@param project_years Projected Years: The amount of years the model will project population forecasts
 #'
 #'@returns
 #'A data frame forecasting deer population dictated by the number of project_years and input parameters. If harvest change (hc_) or additional mortality (adm_) arguments are used the model output will reflect this input.

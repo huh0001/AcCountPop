@@ -78,7 +78,7 @@ AcCountDeer(
 
 \item{birth_month}{Birth month: Month that fawns are born in (i.e. June = 6, July = 7)}
 
-\item{season_open}{Hunting Season Open: he monthT that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)}
+\item{season_open}{Hunting Season Open: The month that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)}
 
 \item{season_duration}{Length of Hunting Season: The duration of hunting season from open to close (October:December = 3)}
 
@@ -94,7 +94,7 @@ AcCountDeer(
 
 \item{fawn_female_nhm}{Fawn Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for fawn female deer}
 
-\item{six_month_fawn_nhm}{Six-Month Fawn Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six month fawn deer (both sexes)}
+\item{six_month_fawn_nhm}{Six-Month Fawn Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six-month fawn deer (both sexes)}
 
 \item{hc_adult_male}{Mature Adult Male Harvest Change: Implement a harvest charge to the mature adult male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.}
 
@@ -126,7 +126,7 @@ AcCountDeer(
 
 \item{adm_fawn_male}{Fawn Male Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.}
 
-\item{adm_fawn_female}{Fawn Female Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.}
+\item{adm_fawn_female}{Fawn Female Additional Mortality: Implement additional mortality to the fawn female population. Mortality is applied to the preharvest population snapshot calculations.}
 
 \item{hc_specify}{Specify Harvest Change: Input model years that harvest changes will be applied to.}
 

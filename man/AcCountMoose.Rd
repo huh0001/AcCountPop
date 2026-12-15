@@ -10,14 +10,14 @@ AcCountMoose(
   adult_prop,
   y1_prop,
   yearling_prop,
-  fawn_prop,
+  calf_prop,
   adult_claving_rate,
   yearling_claving_rate,
   antlered_harvest,
   antlerless_harvest,
   prop_ymale_in_antlered_harvest,
   prop_yfemale_in_antlerless_harvest,
-  prop_fawn_in_antlerless_harvest,
+  prop_calf_in_antlerless_harvest,
   calving_month,
   season_open,
   season_duration,
@@ -25,25 +25,25 @@ AcCountMoose(
   adult_female_nhm,
   yearling_male_nhm,
   yearling_female_nhm,
-  fawn_male_nhm,
-  fawn_female_nhm,
-  six_month_fawn_nhm,
+  calf_male_nhm,
+  calf_female_nhm,
+  six_month_calf_nhm,
   hc_adult_male = 0,
   hc_adult_female = 0,
   hc_y1_male = 0,
   hc_y1_female = 0,
   hc_yearling_male = 0,
   hc_yearling_female = 0,
-  hc_fawn_male = 0,
-  hc_fawn_female = 0,
+  hc_calf_male = 0,
+  hc_calf_female = 0,
   adm_adult_male = 0,
   adm_adult_female = 0,
   adm_y1_male = 0,
   adm_y1_female = 0,
   adm_yearling_male = 0,
   adm_yearling_female = 0,
-  adm_fawn_male = 0,
-  adm_fawn_female = 0,
+  adm_calf_male = 0,
+  adm_calf_female = 0,
   hc_specify = 0,
   adm_specify = 0,
   project_years = 15
@@ -54,47 +54,47 @@ AcCountMoose(
 
 \item{cow_ratio}{Sex ratio: The female to male ratio is calculated as number of does per 100 bulls.}
 
-\item{adult_prop}{Age Class Distribution - Mature Adult: Proportion of Mature Adult deer (0-1) ages ≥ 37 months}
+\item{adult_prop}{Age Class Distribution - Mature Adult: Proportion of Mature Adult moose (0-1) ages ≥ 37 months}
 
-\item{y1_prop}{Age Class Distribution - Young Adult: Proportion of Young Adult deer (0-1) ages 25- 36 months}
+\item{y1_prop}{Age Class Distribution - Young Adult: Proportion of Young Adult moose (0-1) ages 25- 36 months}
 
-\item{yearling_prop}{Age Class Distribution - Yearling: Proportion of Yearling deer (0-1) ages 13- 24 months}
+\item{yearling_prop}{Age Class Distribution - Yearling: Proportion of Yearling moose (0-1) ages 13- 24 months}
 
-\item{fawn_prop}{Age Class Distribution - Fawn: Proportion of Fawn deer (0-1) ages ≤ 12 months}
+\item{calf_prop}{Age Class Distribution - Calf: Proportion of calf moose (0-1) ages ≤ 12 months}
 
-\item{adult_claving_rate}{Adult Fawning Rate: The number of fawns an adult female deer has per year (i.e. twins; expressed as a decimal)}
+\item{adult_claving_rate}{Adult Calving Rate: The number of calves an adult cow moose has per year (i.e. twins; expressed as a decimal)}
 
-\item{yearling_claving_rate}{Yearling Fawning Rate: The number of fawns a yearling female deer has per year (i.e. twins; expressed as a decimal)}
+\item{yearling_claving_rate}{Yearling Calving Rate: The number of calves a yearling cow moose has per year (i.e. twins; expressed as a decimal)}
 
-\item{antlered_harvest}{Antlered Harvest: The number of harvested deer legally classes as antlered}
+\item{antlered_harvest}{Antlered Harvest: The number of harvested moose legally classes as antlered}
 
-\item{antlerless_harvest}{Antlerless Harvest: The number of harvested deer legally classes as antlerless}
+\item{antlerless_harvest}{Antlerless Harvest: The number of harvested moose legally classes as antlerless}
 
 \item{prop_ymale_in_antlered_harvest}{Proportion yearling male in antlered harvest: The proportion of yearling (13- 24 months) males present in the antlered harvest count (expressed as a decimal)}
 
 \item{prop_yfemale_in_antlerless_harvest}{Proportion yearling female in antlerless harvest: The proportion of yearling (13- 24 months) females present in the antlerless harvest count (Expressed as a decimal)}
 
-\item{prop_fawn_in_antlerless_harvest}{Proportion of fawns in antlerless harvest: The proportion of fawns (≤ 12 months) females present in the antlerless harvest count (Expressed as a decimal)}
+\item{prop_calf_in_antlerless_harvest}{Proportion of calves in antlerless harvest: The proportion of calves (≤ 12 months) females present in the antlerless harvest count (Expressed as a decimal)}
 
-\item{calving_month}{Birth month: Month that fawns are born in (i.e. June = 6, July = 7)}
+\item{calving_month}{Birth month: Month that calves are born in (i.e. June = 6, July = 7)}
 
-\item{season_open}{Hunting Season Open: he monthT that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)}
+\item{season_open}{Hunting Season Open: The month that hunting season opens (i.e. October = 10; November = 11; Mid-November = 11.5)}
 
 \item{season_duration}{Length of Hunting Season: The duration of hunting season from open to close (October:December = 3)}
 
-\item{adult_male_nhm}{Adult Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult male deer (Mature and Young adult classes)}
+\item{adult_male_nhm}{Adult Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult bull male moose (Mature and Young adult classes)}
 
-\item{adult_female_nhm}{Adult Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult female deer (Mature and Young adult classes)}
+\item{adult_female_nhm}{Adult Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for adult female moose (Mature and Young adult classes)}
 
-\item{yearling_male_nhm}{Yearling Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling male deer}
+\item{yearling_male_nhm}{Yearling Male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling male moose}
 
-\item{yearling_female_nhm}{Yearling Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling female deer}
+\item{yearling_female_nhm}{Yearling Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for yearling female moose}
 
-\item{fawn_male_nhm}{Fawn male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for fawn male deer}
+\item{calf_male_nhm}{Calf male Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for calf male moose}
 
-\item{fawn_female_nhm}{Fawn Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for fawn female deer}
+\item{calf_female_nhm}{Calf Female Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for calf female elf}
 
-\item{six_month_fawn_nhm}{Six-Month Fawn Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six month fawn deer (both sexes)}
+\item{six_month_calf_nhm}{Six-Month Calf Non-harvest Mortality rate: An annual finite rate incorporating the mortality unrelated to recreational harvest (i.e. car collisions, predation, disease) for six month calves (both sexes)}
 
 \item{hc_adult_male}{Mature Adult Male Harvest Change: Implement a harvest charge to the mature adult male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.}
 
@@ -108,9 +108,9 @@ AcCountMoose(
 
 \item{hc_yearling_female}{Yearling Female Harvest Change: Implement a harvest charge to the yearling female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.}
 
-\item{hc_fawn_male}{Fawn Male Harvest Change: Implement a harvest charge to the fawn male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.}
+\item{hc_calf_male}{Calf Male Harvest Change: Implement a harvest charge to the calf male population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.}
 
-\item{hc_fawn_female}{Fawn Female Harvest Change: Implement a harvest charge to the fawn female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.}
+\item{hc_calf_female}{Calf Female Harvest Change: Implement a harvest charge to the calf female population. Applied in postharvet population snapshot calculations. Input values between -1 and 1.}
 
 \item{adm_adult_male}{Mature Adult Male Additional Mortality: Implement additional mortality to the mature adult male population. Mortality is applied to the preharvest population snapshot calculations.}
 
@@ -124,9 +124,9 @@ AcCountMoose(
 
 \item{adm_yearling_female}{Yearling Female Additional Mortality: Implement additional mortality to the yearling female population. Mortality is applied to the preharvest population snapshot calculations.}
 
-\item{adm_fawn_male}{Fawn Male Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.}
+\item{adm_calf_male}{Calf Male Additional Mortality: Implement additional mortality to the calf male population. Mortality is applied to the preharvest population snapshot calculations.}
 
-\item{adm_fawn_female}{Fawn Female Additional Mortality: Implement additional mortality to the fawn male population. Mortality is applied to the preharvest population snapshot calculations.}
+\item{adm_calf_female}{Calf Female Additional Mortality: Implement additional mortality to the calf female population. Mortality is applied to the preharvest population snapshot calculations.}
 
 \item{hc_specify}{Specify Harvest Change: Input model years that harvest changes will be applied to.}
 
@@ -135,13 +135,13 @@ AcCountMoose(
 \item{project_years}{Projected Years: The ammount of years the model will project population forecasts}
 }
 \value{
-A data frame forecasting deer population dictated by the number of project_years and input parameters. If harvest change (hc_) or additional mortality (adm_) arguments are used the model output will reflect this input.
+A data frame forecasting moose population dictated by the number of project_years and input parameters. If harvest change (hc_) or additional mortality (adm_) arguments are used the model output will reflect this input.
 }
 \description{
-AcCountMoose uses a straightforward accounting approach to support deer population management and harvest-related decisions. The model (spreadsheet model also available) is designed to be transparent, flexible, and accessible, with underlying assumptions, parameters, and processes that are readily understandable to wildlife managers. By integrating routinely available population and harvest data, AcCountMoose provides a practical tool for evaluating harvest-management scenarios and projecting population trend so informed harvest regulations can be made.
+AcCountMoose uses a straightforward accounting approach to support moose (Alces alces) population management and harvest-related decisions. The model is designed to be transparent, flexible, and accessible, with underlying assumptions, parameters, and processes that are readily understandable to wildlife managers. By integrating routinely available population and harvest data, AcCountMoose provides a practical tool for evaluating harvest-management scenarios and projecting population trend so informed harvest regulations can be made.
 }
 \details{
-The model outputs describe the population composition at three separate snapshots in time (postharvest, mid-year, and preharvest) as well as the annual harvest projections of each sex-age class. Further descriptions of population snapshots are as follows: Postharvest: Snapshot after harvest season; Mid-Year: Snapshot during fawning season; Preharvest: Snapshot before harvest season; Harvest Projection: Projected yields for each sex-age class
+The model outputs describe the population composition at three separate snapshots in time (postharvest, mid-year, and preharvest) as well as the annual harvest projections of each sex-age class. Further descriptions of population snapshots are as follows: Postharvest: Snapshot after harvest season; Mid-Year: Snapshot during calving season; Preharvest: Snapshot before harvest season; Harvest Projection: Projected yields for each sex-age class
 }
 \examples{
 #Baseline Scenario
@@ -150,14 +150,14 @@ cow_ratio = 130,
 adult_prop = 0.51,
 y1_prop = 0.04,
 yearling_prop = 0.2,
-fawn_prop = 0.25,
+calf_prop = 0.25,
 adult_claving_rate = 1.6,
 yearling_claving_rate = 0.2,
 antlered_harvest = 2305,
 antlerless_harvest = 2174,
 prop_ymale_in_antlered_harvest = 0.11,
 prop_yfemale_in_antlerless_harvest = 0.18,
-prop_fawn_in_antlerless_harvest = 0.12,
+prop_calf_in_antlerless_harvest = 0.12,
 calving_month = 6,
 season_open = 10,
 season_duration = 4,
@@ -165,9 +165,9 @@ adult_male_nhm = 0.24,
 adult_female_nhm = 0.26,
 yearling_male_nhm = 0.255,
 yearling_female_nhm = 0.18,
-fawn_male_nhm = 0.46,
-fawn_female_nhm = 0.4523,
-six_month_fawn_nhm = 0.45)
+calf_male_nhm = 0.46,
+calf_female_nhm = 0.4523,
+six_month_calf_nhm = 0.45)
 
 #Harvest Scenario:
 AcCountMoose(preharvest_pop = 40000,
@@ -175,14 +175,14 @@ cow_ratio = 130,
 adult_prop = 0.51,
 y1_prop = 0.04,
 yearling_prop = 0.2,
-fawn_prop = 0.25,
+calf_prop = 0.25,
 adult_claving_rate = 1.6,
 yearling_claving_rate = 0.2,
 antlered_harvest = 2305,
 antlerless_harvest = 2174,
 prop_ymale_in_antlered_harvest = 0.11,
 prop_yfemale_in_antlerless_harvest = 0.18,
-prop_fawn_in_antlerless_harvest = 0.12,
+prop_calf_in_antlerless_harvest = 0.12,
 calving_month = 6,
 season_open = 10,
 season_duration = 4,
@@ -190,9 +190,9 @@ adult_male_nhm = 0.24,
 adult_female_nhm = 0.26,
 yearling_male_nhm = 0.255,
 yearling_female_nhm = 0.18,
-fawn_male_nhm = 0.46,
-fawn_female_nhm = 0.4523,
-six_month_fawn_nhm = 0.45,
+calf_male_nhm = 0.46,
+calf_female_nhm = 0.4523,
+six_month_calf_nhm = 0.45,
 hc_adult_female = 1,
 hc_specify = c(4:9))
 
