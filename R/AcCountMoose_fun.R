@@ -23,8 +23,8 @@ utils::globalVariables(c(
 #'@param yearling_prop Age Class Distribution - Yearling: Proportion of Yearling moose (0-1) ages 13- 24 months
 #'@param calf_prop Age Class Distribution - Calf: Proportion of calf moose (0-1) ages ≤ 12 months
 #'
-#'@param adult_claving_rate Adult Calving Rate: The number of calves an adult cow moose has per year (i.e. twins; expressed as a decimal)
-#'@param yearling_claving_rate Yearling Calving Rate: The number of calves a yearling cow moose has per year (i.e. twins; expressed as a decimal)
+#'@param adult_calving_rate Adult Calving Rate: The number of calves an adult cow moose has per year (i.e. twins; expressed as a decimal)
+#'@param yearling_calving_rate Yearling Calving Rate: The number of calves a yearling cow moose has per year (i.e. twins; expressed as a decimal)
 #'
 #'@param antlered_harvest Antlered Harvest: The number of harvested moose legally classes as antlered
 #'@param antlerless_harvest Antlerless Harvest: The number of harvested moose legally classes as antlerless
@@ -80,8 +80,8 @@ utils::globalVariables(c(
 #'y1_prop = 0.04,
 #'yearling_prop = 0.2,
 #'calf_prop = 0.25,
-#'adult_claving_rate = 1.6,
-#'yearling_claving_rate = 0.2,
+#'adult_calving_rate = 1.6,
+#'yearling_calving_rate = 0.2,
 #'antlered_harvest = 2305,
 #'antlerless_harvest = 2174,
 #'prop_ymale_in_antlered_harvest = 0.11,
@@ -105,8 +105,8 @@ utils::globalVariables(c(
 #'y1_prop = 0.04,
 #'yearling_prop = 0.2,
 #'calf_prop = 0.25,
-#'adult_claving_rate = 1.6,
-#'yearling_claving_rate = 0.2,
+#'adult_calving_rate = 1.6,
+#'yearling_calving_rate = 0.2,
 #'antlered_harvest = 2305,
 #'antlerless_harvest = 2174,
 #'prop_ymale_in_antlered_harvest = 0.11,
@@ -135,8 +135,8 @@ AcCountMoose <- function(
     y1_prop,
     yearling_prop,
     calf_prop,
-    adult_claving_rate,
-    yearling_claving_rate,
+    adult_calving_rate,
+    yearling_calving_rate,
     antlered_harvest,
     antlerless_harvest,
     prop_ymale_in_antlered_harvest,
@@ -492,10 +492,10 @@ AcCountMoose <- function(
   N_yearling_female_mid <- round(N_calf_female_posth - (N_calf_female_posth * (1 - ((1- nhm_df[nhm_df$age_class == "calf_female_nhm", "monthly_rate"])^(12 - (season_open +(season_duration - 1)) + calving_month)))))
 
   # Step 7
-  birth_male_calf <- round(((N_adult_female_mid*adult_claving_rate) + (N_y1_female_mid*adult_claving_rate) + (N_yearling_female_mid*yearling_claving_rate))/2)
+  birth_male_calf <- round(((N_adult_female_mid*adult_calving_rate) + (N_y1_female_mid*adult_calving_rate) + (N_yearling_female_mid*yearling_calving_rate))/2)
 
   # Step 8
-  birth_female_calf <- round(((N_adult_female_mid*adult_claving_rate) + (N_y1_female_mid*adult_claving_rate) + (N_yearling_female_mid*yearling_claving_rate))/2)
+  birth_female_calf <- round(((N_adult_female_mid*adult_calving_rate) + (N_y1_female_mid*adult_calving_rate) + (N_yearling_female_mid*yearling_calving_rate))/2)
 
   # Step 9
   N_midyear <- N_adult_male_mid +
@@ -626,8 +626,8 @@ AcCountMoose <- function(
     season_duration,
     season_open,
     calving_month,
-    adult_claving_rate,
-    yearling_claving_rate,
+    adult_calving_rate,
+    yearling_calving_rate,
     hc_adult_male,
     hc_adult_female,
     hc_y1_male,
@@ -893,17 +893,17 @@ AcCountMoose <- function(
 
     birth_male_calf <- round(
       (
-        (N_adult_female_mid * adult_claving_rate) +
-          (N_y1_female_mid * adult_claving_rate) +
-          (N_yearling_female_mid * yearling_claving_rate)
+        (N_adult_female_mid * adult_calving_rate) +
+          (N_y1_female_mid * adult_calving_rate) +
+          (N_yearling_female_mid * yearling_calving_rate)
       ) / 2
     )
 
     birth_female_calf <- round(
       (
-        (N_adult_female_mid * adult_claving_rate) +
-          (N_y1_female_mid * adult_claving_rate) +
-          (N_yearling_female_mid * yearling_claving_rate)
+        (N_adult_female_mid * adult_calving_rate) +
+          (N_y1_female_mid * adult_calving_rate) +
+          (N_yearling_female_mid * yearling_calving_rate)
       ) / 2
     )
 
@@ -1181,8 +1181,8 @@ AcCountMoose <- function(
       season_duration = season_duration,
       season_open = season_open,
       calving_month = calving_month,
-      adult_claving_rate = adult_claving_rate,
-      yearling_claving_rate = yearling_claving_rate,
+      adult_calving_rate = adult_calving_rate,
+      yearling_calving_rate = yearling_calving_rate,
 
       hc_adult_male = hc_adult_male2,
       hc_adult_female = hc_adult_female2,
@@ -1214,8 +1214,8 @@ AcCountMoose <- function(
     season_duration = season_duration,
     season_open = season_open,
     calving_month = calving_month,
-    adult_claving_rate = adult_claving_rate,
-    yearling_claving_rate = yearling_claving_rate,
+    adult_calving_rate = adult_calving_rate,
+    yearling_calving_rate = yearling_calving_rate,
 
     hc_adult_male = hc_adult_male2,
     hc_adult_female = hc_adult_female2,

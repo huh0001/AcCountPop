@@ -11,8 +11,8 @@ AcCountMoose(
   y1_prop,
   yearling_prop,
   calf_prop,
-  adult_claving_rate,
-  yearling_claving_rate,
+  adult_calving_rate,
+  yearling_calving_rate,
   antlered_harvest,
   antlerless_harvest,
   prop_ymale_in_antlered_harvest,
@@ -62,9 +62,9 @@ AcCountMoose(
 
 \item{calf_prop}{Age Class Distribution - Calf: Proportion of calf moose (0-1) ages ≤ 12 months}
 
-\item{adult_claving_rate}{Adult Calving Rate: The number of calves an adult cow moose has per year (i.e. twins; expressed as a decimal)}
+\item{adult_calving_rate}{Adult Calving Rate: The number of calves an adult cow moose has per year (i.e. twins; expressed as a decimal)}
 
-\item{yearling_claving_rate}{Yearling Calving Rate: The number of calves a yearling cow moose has per year (i.e. twins; expressed as a decimal)}
+\item{yearling_calving_rate}{Yearling Calving Rate: The number of calves a yearling cow moose has per year (i.e. twins; expressed as a decimal)}
 
 \item{antlered_harvest}{Antlered Harvest: The number of harvested moose legally classes as antlered}
 
@@ -151,8 +151,8 @@ adult_prop = 0.51,
 y1_prop = 0.04,
 yearling_prop = 0.2,
 calf_prop = 0.25,
-adult_claving_rate = 1.6,
-yearling_claving_rate = 0.2,
+adult_calving_rate = 1.6,
+yearling_calving_rate = 0.2,
 antlered_harvest = 2305,
 antlerless_harvest = 2174,
 prop_ymale_in_antlered_harvest = 0.11,
@@ -176,8 +176,8 @@ adult_prop = 0.51,
 y1_prop = 0.04,
 yearling_prop = 0.2,
 calf_prop = 0.25,
-adult_claving_rate = 1.6,
-yearling_claving_rate = 0.2,
+adult_calving_rate = 1.6,
+yearling_calving_rate = 0.2,
 antlered_harvest = 2305,
 antlerless_harvest = 2174,
 prop_ymale_in_antlered_harvest = 0.11,
